@@ -1,0 +1,114 @@
+{
+  "version": "1.0",
+  "date": "2026-12-20",
+  "chapters": 20,
+  "coverIcon": "assets/bluebook.svg",
+  "contentsEntries": 20,
+  "hanCharacters": 12587,
+  "figures": 20,
+  "prompts": 23,
+  "sourceUrls": 21,
+  "htmlBytes": 754390,
+  "sections": [
+    {
+      "title": "从官网开始第一次对话",
+      "id": "task-1",
+      "file": "01.md"
+    },
+    {
+      "title": "什么时候用深度思考",
+      "id": "task-2",
+      "file": "02.md"
+    },
+    {
+      "title": "让问题有明确的答案",
+      "id": "task-3",
+      "file": "03.md"
+    },
+    {
+      "title": "追问、修改与换对话",
+      "id": "task-4",
+      "file": "04.md"
+    },
+    {
+      "title": "上传文件后先试读",
+      "id": "task-5",
+      "file": "05.md"
+    },
+    {
+      "title": "把五条便笺写成预告",
+      "id": "task-6",
+      "file": "06.md"
+    },
+    {
+      "title": "复算报名人数",
+      "id": "task-7",
+      "file": "07.md"
+    },
+    {
+      "title": "看座位图找三连座",
+      "id": "task-8",
+      "file": "08.md"
+    },
+    {
+      "title": "联网查证开放时间",
+      "id": "task-9",
+      "file": "09.md"
+    },
+    {
+      "title": "排一份不超时的流程",
+      "id": "task-10",
+      "file": "10.md"
+    },
+    {
+      "title": "照着反馈改开场白",
+      "id": "task-11",
+      "file": "11.md"
+    },
+    {
+      "title": "翻译一张双语海报",
+      "id": "task-12",
+      "file": "12.md"
+    },
+    {
+      "title": "写出五页演示大纲",
+      "id": "task-13",
+      "file": "13.md"
+    },
+    {
+      "title": "用一问一答读短文",
+      "id": "task-14",
+      "file": "14.md"
+    },
+    {
+      "title": "做一个离线朗读计时器",
+      "id": "task-15",
+      "file": "15.md"
+    },
+    {
+      "title": "分享对话和管理数据",
+      "id": "task-16",
+      "file": "16.md"
+    },
+    {
+      "title": "试用 Harness 桌面端",
+      "id": "task-17",
+      "file": "17.md"
+    },
+    {
+      "title": "预览第一条 API 请求",
+      "id": "task-18",
+      "file": "18.md"
+    },
+    {
+      "title": "看懂用量与费用",
+      "id": "task-19",
+      "file": "19.md"
+    },
+    {
+      "title": "回答中断或请求报错",
+      "id": "task-20",
+      "file": "20.md"
+    }
+  ]
+}

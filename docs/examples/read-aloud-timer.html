@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>海风夜读会 · 朗读计时</title>
+<style>
+:root{color-scheme:dark;--night:#0B2856;--blue:#225ADF;--gold:#FFD379;--paper:#f5f7ff;--soft:#b9c8e9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#173e7b 0%,var(--night) 63%);color:var(--paper);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(100%,520px);padding:clamp(24px,6vw,48px);border:1px solid #7d9bd266;border-radius:24px;background:#071c3dba;box-shadow:0 24px 70px #03102780;text-align:center}
+.eyebrow{margin:0 0 10px;color:var(--gold);font-size:.82rem;letter-spacing:.18em}
+h1{margin:0;font-size:clamp(1.7rem,7vw,2.45rem);line-height:1.25}
+.intro{margin:12px 0 28px;color:var(--soft);line-height:1.7}
+.timer{margin:0 auto 24px;color:var(--gold);font-variant-numeric:tabular-nums;font-size:clamp(4.5rem,20vw,7.5rem);font-weight:700;letter-spacing:.035em;line-height:1.12}
+label{display:block;margin-bottom:9px;text-align:left;font-weight:600}
+input{width:100%;min-height:48px;padding:10px 14px;border:1px solid #839ac4;border-radius:10px;background:#f8f9ff;color:#102447;font:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.help{margin:8px 0 18px;text-align:left;color:var(--soft);font-size:.9rem}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+button{min-height:48px;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:var(--blue);color:white;font:inherit;font-weight:650;cursor:pointer}
+button:hover:not(:disabled){filter:brightness(1.12)}
+button:disabled{cursor:not-allowed;opacity:.48}
+#pause{border-color:#aabce0;background:transparent;color:var(--paper)}
+#reset{background:var(--gold);color:#172747}
+.status{min-height:1.8em;margin:18px 0 0;color:var(--gold);font-weight:600}
+@media(max-width:380px){main{padding:23px 18px}.actions{grid-template-columns:1fr}.timer{font-size:4.2rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main aria-labelledby="title">
+<p class="eyebrow">海风夜读会 · 安静的一刻</p>
+<h1 id="title">朗读计时</h1>
+<p class="intro">选好时长，慢慢读完这一段。</p>
+<div class="timer" id="display" role="timer" aria-label="剩余时间">05:00</div>
+<label for="minutes">朗读时长（分钟）</label>
+<input id="minutes" type="number" min="1" max="30" step="1" value="5" inputmode="numeric" aria-describedby="hint status">
+<p class="help" id="hint">请输入 1 至 30 的整数分钟。</p>
+<div class="actions" aria-label="计时操作">
+<button id="start" type="button">开始</button>
+<button id="pause" type="button" disabled>暂停</button>
+<button id="reset" type="button">重置</button>
+</div>
+<p class="status" id="status" role="status" aria-live="polite">准备好了就开始。</p>
+</main>
+<script>
+(() => {
+  "use strict";
+  const minutes = document.getElementById("minutes");
+  const start = document.getElementById("start");
+  const pause = document.getElementById("pause");
+  const reset = document.getElementById("reset");
+  const display = document.getElementById("display");
+  const status = document.getElementById("status");
+  let intervalId = null;
+  let deadline = 0;
+  let remainingMs = 0;
+
+  function showTime(ms) {
+    const total = Math.max(0, Math.ceil(ms / 1000));
+    const mm = String(Math.floor(total / 60)).padStart(2, "0");
+    const ss = String(total % 60).padStart(2, "0");
+    display.textContent = mm + ":" + ss;
+  }
+  function stopTicker() {
+    if (intervalId !== null) {
+      window.clearInterval(intervalId);
+      intervalId = null;
+    }
+  }
+  function finish() {
+    stopTicker();
+    remainingMs = 0;
+    showTime(0);
+    start.disabled = true;
+    pause.disabled = true;
+    minutes.disabled = true;
+    status.textContent = "本轮结束";
+  }
+  function tick() {
+    remainingMs = deadline - Date.now();
+    if (remainingMs <= 0) {
+      finish();
+      return;
+    }
+    showTime(remainingMs);
+  }
+  function validMinutes() {
+    const value = minutes.value.trim();
+    if (!/^[0-9]+$/.test(value)) return null;
+    const number = Number(value);
+    return Number.isSafeInteger(number) && number >= 1 && number <= 30 ? number : null;
+  }
+  minutes.addEventListener("input", () => {
+    const number = validMinutes();
+    if (number === null) {
+      status.textContent = "请输入 1 至 30 的整数分钟。";
+      return;
+    }
+    showTime(number * 60 * 1000);
+    status.textContent = "准备好了就开始。";
+  });
+  start.addEventListener("click", () => {
+    const number = validMinutes();
+    if (number === null) {
+      status.textContent = "时长无效，请输入 1 至 30 的整数分钟。";
+      minutes.focus();
+      return;
+    }
+    if (intervalId !== null || minutes.disabled) return;
+    remainingMs = number * 60 * 1000;
+    deadline = Date.now() + remainingMs;
+    minutes.disabled = true;
+    start.disabled = true;
+    pause.disabled = false;
+    pause.textContent = "暂停";
+    status.textContent = "正在朗读。";
+    tick();
+    intervalId = window.setInterval(tick, 250);
+  });
+  pause.addEventListener("click", () => {
+    if (intervalId !== null) {
+      remainingMs = Math.max(0, deadline - Date.now());
+      if (remainingMs <= 0) {
+        finish();
+        return;
+      }
+      stopTicker();
+      showTime(remainingMs);
+      pause.textContent = "继续";
+      status.textContent = "已暂停。";
+      return;
+    }
+    if (minutes.disabled && remainingMs > 0 && start.disabled) {
+      deadline = Date.now() + remainingMs;
+      pause.textContent = "暂停";
+      status.textContent = "正在朗读。";
+      intervalId = window.setInterval(tick, 250);
+    }
+  });
+  reset.addEventListener("click", () => {
+    stopTicker();
+    const number = validMinutes();
+    const initial = number === null ? 5 : number;
+    minutes.value = String(initial);
+    minutes.disabled = false;
+    start.disabled = false;
+    pause.disabled = true;
+    pause.textContent = "暂停";
+    remainingMs = initial * 60 * 1000;
+    showTime(remainingMs);
+    status.textContent = "已重置，可以重新开始。";
+  });
+})();
+</script>
+</body>
+</html>

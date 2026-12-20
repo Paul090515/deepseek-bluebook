@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-20",
+  "scope": "深度求索官网、官方应用说明与开发文档",
+  "urls": [
+    "https://www.deepseek.com/",
+    "https://www.deepseek.com/download/",
+    "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
+    "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+    "https://api-docs.deepseek.com/zh-cn/guides/thinking_mode/",
+    "https://api-docs.deepseek.com/zh-cn/guides/web_tools/",
+    "https://api-docs.deepseek.com/zh-cn/guides/build_a_chatbot/",
+    "https://api-docs.deepseek.com/zh-cn/guides/multi_round_chat/",
+    "https://api-docs.deepseek.com/zh-cn/news/news261113/",
+    "https://cdn.deepseek.com/policies/zh-CN/deepseek-terms-of-use.html",
+    "https://api-docs.deepseek.com/zh-cn/guides/document_parsing/",
+    "https://api-docs.deepseek.com/zh-cn/guides/vision/",
+    "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "https://apps.apple.com/cn/app/id6737597349",
+    "https://www.deepseek.com/harness/",
+    "https://api-docs.deepseek.com/zh-cn/",
+    "https://deepseek-harness.github.io/deepseek-harness/guide/quickstart",
+    "https://www.deepseek.com/harness/privacy/",
+    "https://api-docs.deepseek.com/zh-cn/quick_start/token_usage/",
+    "https://api-docs.deepseek.com/zh-cn/quick_start/error_codes/",
+    "https://status.deepseek.com/"
+  ]
+}
