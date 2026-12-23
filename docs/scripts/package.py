@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 root=Path(__file__).resolve().parent.parent
 subprocess.run([sys.executable,str(root/'scripts/verify.py')],check=True)
 name='DeepSeek使用说明蓝皮书'
-files=[root/(name+ext) for ext in ['.html','.pdf','.md']]+[root/'使用说明.md',root/'sources.json',root/'examples/first_request.py',root/'examples/read-aloud-timer.html',*sorted((root/'practice').glob('*.*')),*sorted((root/'assets').glob('guide-*.svg'))]
+files=[root/(name+ext) for ext in ['.html','.pdf','.md']]+[root/'assets/brand.svg',root/'使用说明.md',root/'sources.json',root/'examples/first_request.py',root/'examples/read-aloud-timer.html',*sorted((root/'practice').glob('*.*')),*sorted((root/'assets').glob('guide-*.svg'))]
 assert (root/(name+'.pdf')).stat().st_mtime>=(root/(name+'.html')).stat().st_mtime
 with TemporaryDirectory(dir=root) as td:
  target=Path(td)/(name+'_完整资料包.zip')
@@ -15,7 +15,7 @@ with TemporaryDirectory(dir=root) as td:
    if not f.name.startswith('.'):z.write(f,str(Path(name)/f.relative_to(root)))
  with ZipFile(target) as z:
   assert z.testzip() is None
-  assert len(z.namelist())==31
+  assert len(z.namelist())==32
   assert all(z.read(n)==(root/Path(n).relative_to(name)).read_bytes() for n in z.namelist())
  replace(target,root/target.name)
-print('成品校验通过。资料包内共有 31 个文件。')
+print('成品校验通过。资料包内共有 32 个文件。')

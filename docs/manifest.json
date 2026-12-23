@@ -2,13 +2,13 @@
   "version": "1.0",
   "date": "2026-12-20",
   "chapters": 20,
-  "coverIcon": "assets/bluebook.svg",
+  "coverIcon": "assets/brand.svg",
   "contentsEntries": 20,
-  "hanCharacters": 12587,
+  "hanCharacters": 12589,
   "figures": 20,
   "prompts": 23,
   "sourceUrls": 21,
-  "htmlBytes": 754390,
+  "htmlBytes": 769028,
   "sections": [
     {
       "title": "从官网开始第一次对话",

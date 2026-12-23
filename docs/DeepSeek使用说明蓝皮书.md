@@ -1,5 +1,7 @@
 # DeepSeek 使用说明蓝皮书
 
+<img src="assets/brand.svg" alt="DeepSeek 图标" width="88" height="88">
+
 初版 · 1.0 · 网页版 · App · API · 2026 年 12 月 20 日核查
 
 ## 六个空位，为什么坐不下六个人？
